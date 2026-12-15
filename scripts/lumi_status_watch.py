@@ -46,7 +46,7 @@ def get_json(url: str) -> dict:
 
 
 def post(webhook: str, payload: dict) -> None:
-    body = json.dumps({"username": "Lumi", "allowed_mentions": {"parse": []}, **payload}).encode()
+    body = json.dumps({"allowed_mentions": {"parse": []}, **payload}).encode()
     req = urllib.request.Request(webhook, data=body, method="POST",
                                  headers={"Content-Type": "application/json", "User-Agent": UA})
     try:
