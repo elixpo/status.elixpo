@@ -4,7 +4,8 @@ name: Lumi status watch
 # run and post changes to the Elixpo Discord (#status and #infra-alerts).
 on:
   schedule:
-    - cron: "*/10 * * * *"
+    # Offset from the top of the hour, when GitHub delays scheduled runs most.
+    - cron: "3-59/10 * * * *"
   workflow_dispatch:
 
 permissions:
