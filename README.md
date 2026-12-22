@@ -62,6 +62,24 @@ The page reports what the configured Cloudflare analytics source can observe.
 When that source cannot be reached, the public service directory remains
 available and the page explicitly withholds an operational conclusion.
 
+### Health check API
+
+Automation can query **`GET /api/health`** (edge runtime, `Cache-Control: no-store`)
+for a machine-readable summary derived from the same `buildStatus()` payload as
+`/api/status`, without exposing internal error details:
+
+- Returns overall `status` (`operational`, `degraded`, `idle`, `outage`, or
+  `unknown`), `monitoringAvailable`, `checkedAt`, and per-service `health`
+  entries.
+- Any service with `healthAvailable: false` (including discovery failures,
+  unmatched zones, or failed analytics queries) is reported as `unknown`, never
+  `operational` or `idle`.
+- HTTP status codes: `200` for `operational`, `degraded`, or `idle` (when
+  monitoring succeeded and every checked service has no traffic); `503` for
+  `outage` or `unknown`.
+- Filter to a single service with `?domain=<hostname>` (case-insensitive);
+  unmonitored domains return `404`.
+
 ### Running this locally
 
 ```bash
